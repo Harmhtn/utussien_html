@@ -1,0 +1,55 @@
+@import "tailwindcss";
+@import "@fontsource/marck-script";
+@import "@fontsource-variable/inter";
+
+/* Kleuren uit het logo: Urker rood, groen van 't Ussien, marineblauw van de stof */
+@theme {
+  --color-urk-red: #c71319;
+  --color-urk-red-dark: #9e0f14;
+  --color-ussien-green: #1f5133;
+  --color-navy: #1d2a4d;
+  --color-paper: #fbf7f0;
+  --color-ink: #1f1d1a;
+
+  --font-script: "Marck Script", cursive;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  @apply bg-paper text-ink font-sans antialiased;
+}
+
+/* Streepjes-accent, geïnspireerd op de Urker stof in het logo */
+.urker-stripe {
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-urk-red) 0 10px,
+    var(--color-paper) 10px 14px,
+    var(--color-navy) 14px 20px,
+    var(--color-paper) 20px 24px
+  );
+}
+
+/* Elementen die binnenkomen met een subtiele fade, puur CSS (scroll-driven animations) */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+  @keyframes reveal {
+    from { opacity: 0; translate: 0 2rem; }
+    to { opacity: 1; translate: 0 0; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { animation: none !important; }
+}

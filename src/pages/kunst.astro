@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+
+import hero from '../assets/background_ussien_janneke.jpg';
+import janneke from '../assets/janneke_in_urker1024_1.jpg';
+import biddendeMoeder from '../assets/biddende_moeder-page-001.jpg';
+
+const youtubeId = 'ZEiKTJG66uI';
+---
+<Base
+  title="Janneke Kunst in Opdracht · Urk"
+  description="Janneke Kunst in Opdracht: schilderen, tekenen en workshops op Urk. Ontdek het werk van Janneke van Slooten, geïnspireerd door haar geloof en haar woonplaats Urk."
+>
+  <Header variant="kunst" />
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="relative isolate overflow-hidden">
+      <Image src={hero} alt="" class="absolute inset-0 -z-10 size-full object-cover" widths={[800, 1600]} sizes="100vw" loading="eager" fetchpriority="high" />
+      <div class="absolute inset-0 -z-10 bg-gradient-to-b from-navy/80 via-navy/70 to-navy/90"></div>
+      <div class="mx-auto max-w-3xl px-4 py-28 text-center text-white md:py-40">
+        <h1 class="font-script text-5xl md:text-7xl">Janneke Kunst in Opdracht</h1>
+        <div class="urker-stripe mx-auto mt-6 w-40 rounded-full"></div>
+        <blockquote class="mt-8 text-lg leading-relaxed text-white/85 md:text-xl">
+          “Jullie moeten elkaar helpen. God zal ervoor zorgen dat jullie dat kunnen. Want Hij heeft aan ieder van jullie een bijzondere kracht gegeven, die je goed moet gebruiken.”
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Over mij -->
+    <section class="py-20">
+      <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 md:grid-cols-2">
+        <Image src={janneke} alt="Janneke van Slooten in Urker klederdracht" class="reveal rounded-2xl shadow-lg" widths={[500, 1024]} sizes="(min-width: 768px) 50vw, 100vw" />
+        <div class="reveal">
+          <h2 class="font-script text-5xl text-navy">Over mij</h2>
+          <p class="mt-5 leading-relaxed text-ink/75">
+            In 2014 is Janneke begonnen met schilderen. Ze heeft veel lessen en workshops gevolgd om steeds nieuwe technieken te ontwikkelen.
+            Ondertussen kreeg ze de smaak van tekenen ook te pakken. Nu geeft ze creatieve workshops en werkt ze vooral veel in opdracht,
+            zowel schilderen als bijvoorbeeld portrettekeningen.
+          </p>
+          <p class="mt-4 leading-relaxed text-ink/75">
+            In haar werk zijn haar twee passies duidelijk te zien: het geloof en haar woonplaats Urk. Die twee weet ze vaak op een creatieve manier te combineren.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white py-20">
+      <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 md:grid-cols-2">
+        <div class="reveal md:order-2">
+          <Image src={biddendeMoeder} alt="Schilderij van een biddende moeder" class="mx-auto max-h-[560px] w-auto rounded-2xl shadow-lg" widths={[400, 712]} sizes="(min-width: 768px) 40vw, 100vw" />
+        </div>
+        <div class="reveal">
+          <h2 class="font-script text-5xl text-navy">Opdracht, met een hoofdletter</h2>
+          <p class="mt-5 leading-relaxed text-ink/75">
+            Als u goed kijkt, ziet u dat Opdracht met een hoofdletter is geschreven. Dat is voor Janneke heel belangrijk: ze mag ervaren dat ze dit
+            in Opdracht mag doen van haar Hemelse Vader. Daar is ze elke dag dankbaar voor, en dat deelt ze graag met u.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video: privacyvriendelijk, YouTube laadt pas na een klik -->
+    <section class="py-20">
+      <div class="mx-auto max-w-4xl px-4">
+        <div class="aspect-video overflow-hidden rounded-2xl bg-navy shadow-xl" data-yt={youtubeId}>
+          <button type="button" class="group relative grid size-full place-items-center text-white" aria-label="Video afspelen (laadt YouTube)">
+            <Image src={hero} alt="" class="absolute inset-0 size-full object-cover opacity-50" width={1200} />
+            <span class="relative grid size-20 place-items-center rounded-full bg-urk-red shadow-2xl transition group-hover:scale-110">
+              <svg viewBox="0 0 24 24" class="ml-1 size-8" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+            <span class="absolute bottom-4 text-xs text-white/80">Door af te spelen laad je een video van YouTube</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-20 text-center">
+      <a href="https://www.instagram.com/jannekekunstinopdracht/" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-2 rounded-full bg-urk-red px-6 py-3 font-medium text-white shadow-lg shadow-urk-red/25 transition hover:bg-urk-red-dark">
+        <Icon name="instagram" /> Bekijk meer werk op Instagram
+      </a>
+    </section>
+  </main>
+
+  <Footer />
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-yt]').forEach((el) => {
+    el.querySelector('button')?.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${el.dataset.yt}?autoplay=1`;
+      iframe.title = 'Video Janneke Kunst in Opdracht';
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation allow-popups');
+      iframe.className = 'size-full';
+      el.replaceChildren(iframe);
+    });
+  });
+</script>

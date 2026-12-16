@@ -1,0 +1,158 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { contact, prijzen, workshops, subsidies } from '../data/site';
+
+import logo from '../assets/Logo_beleefhuis-page-001.jpg';
+import sfeerfoto from '../assets/utussien_foto_2022.jpeg';
+import route from '../assets/route.jpg';
+---
+<Base
+  title="Ut Kunstige Vissers Ussien · Beleefhuis op Urk"
+  description="Ut Kunstige Vissers Ussien op Urk: museum, winkel, atelier en galerie. Beleef hoe het leven op Urk was tussen 1940 en 1950, met workshops voor jong en oud."
+>
+  <Header />
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="relative overflow-hidden">
+      <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 md:grid-cols-2 md:py-20">
+        <div>
+          <p class="text-sm font-semibold tracking-[0.3em] text-urk-red uppercase">Beleefhuis op Urk</p>
+          <h1 class="mt-3 font-script text-5xl leading-tight text-navy md:text-7xl">Koem ur in!</h1>
+          <p class="mt-5 max-w-md text-lg text-ink/75">
+            Museum, winkel, atelier en galerie in één. Stap binnen in Ut Ussien en ervaar hoe het leven op Urk was tussen 1940 en 1950.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#workshops" class="rounded-full bg-urk-red px-6 py-3 font-medium text-white shadow-lg shadow-urk-red/25 transition hover:bg-urk-red-dark">Bekijk workshops</a>
+            <a href="#contact" class="rounded-full border border-navy/20 px-6 py-3 font-medium text-navy transition hover:bg-navy hover:text-white">Route &amp; contact</a>
+          </div>
+          <p class="mt-6 inline-flex items-center gap-2 rounded-full bg-ussien-green/10 px-4 py-1.5 text-sm font-medium text-ussien-green">
+            <span class="size-2 rounded-full bg-ussien-green"></span> Gratis toegang
+          </p>
+        </div>
+        <div class="relative">
+          <div class="absolute -inset-4 -rotate-2 rounded-3xl bg-urk-red/10"></div>
+          <Image src={logo} alt="Illustratie van het beleefhuis Ut Kunstige Vissers Ussien met de tekst Koem ur in" class="relative rounded-2xl bg-white shadow-xl" widths={[480, 800, 1200]} sizes="(min-width: 768px) 50vw, 100vw" loading="eager" fetchpriority="high" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Beleefhuis -->
+    <section id="beleefhuis" class="bg-white py-20">
+      <div class="mx-auto grid max-w-6xl gap-12 px-4 md:grid-cols-5">
+        <div class="reveal md:col-span-3">
+          <Image src={sfeerfoto} alt="Het huisje Ut Ussien aan de straat op Urk, met netten, boeien en een bankje" class="rounded-2xl shadow-lg" widths={[600, 900, 1200]} sizes="(min-width: 768px) 60vw, 100vw" />
+        </div>
+        <div class="reveal md:col-span-2">
+          <h2 class="font-script text-5xl text-navy">Een stap terug in de tijd</h2>
+          <p class="mt-5 text-ink/75 leading-relaxed">
+            Zo gauw je het huisje binnenkomt, is het of je een stap terug in de tijd maakt. Oude netten die op zolder hangen te drogen,
+            koffie die staat te pruttelen op een petroleumstelletje, de klederdracht, de bedstee en een stukje van de schuilkelder.
+          </p>
+
+          <div class="mt-8 rounded-2xl border border-black/5 bg-paper p-6">
+            <h3 class="font-semibold">Persoonlijke rondleiding</h3>
+            <dl class="mt-3 divide-y divide-black/5">
+              {prijzen.map((p) => (
+                <div class="flex justify-between py-2 text-sm">
+                  <dt class="text-ink/70">{p.label}</dt>
+                  <dd class="font-semibold">{p.prijs}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <a href="/downloads/folder-ut-ussien.jpg" download class="mt-6 inline-flex items-center gap-2 font-medium text-urk-red hover:underline">
+            <Icon name="download" /> Download onze folder
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workshops -->
+    <section id="workshops" class="py-20">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="mx-auto max-w-2xl text-center">
+          <h2 class="font-script text-5xl text-navy md:text-6xl">Workshops</h2>
+          <p class="mt-4 text-ink/75">
+            In Ut Ussien is meer te doen dan kijken! Janneke van Slooten van Kunst in Opdracht geeft workshops voor jong, oud en groepen.
+            In overleg is heel veel mogelijk.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {workshops.map((w) => (
+            <article class="reveal group flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5 transition hover:-translate-y-1 hover:shadow-xl">
+              <div class="aspect-[4/3] overflow-hidden">
+                <Image src={w.image} alt={w.alt} width={600} class="size-full object-cover transition duration-500 group-hover:scale-105" />
+              </div>
+              <div class="flex flex-1 flex-col p-5">
+                <h3 class="font-script text-3xl text-urk-red">{w.titel}</h3>
+                <details class="mt-auto pt-3 [&_summary::-webkit-details-marker]:hidden">
+                  <summary class="cursor-pointer list-none text-sm font-medium text-navy hover:underline">
+                    Meer info <span class="inline-block transition group-open:rotate-90">›</span>
+                  </summary>
+                  {w.intro && <p class="mt-3 text-sm text-ink/75">{w.intro}</p>}
+                  <ul class="mt-3 space-y-1.5 text-sm text-ink/80">
+                    {w.items.map((i) => <li class="flex gap-2"><span class="text-urk-red">•</span>{i}</li>)}
+                  </ul>
+                  {w.noot && <p class="mt-3 text-sm italic text-ink/60">{w.noot}</p>}
+                </details>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <p class="mt-10 text-center font-medium">
+          Vraag vrijblijvend naar de mogelijkheden: <a href={`mailto:${contact.email}`} class="text-urk-red hover:underline">{contact.email}</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Subsidie -->
+    <section id="subsidie" class="bg-white py-20">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="mx-auto max-w-2xl text-center">
+          <h2 class="font-script text-5xl text-navy">Met dank aan</h2>
+          <p class="mt-4 text-ink/75">
+            Ut Kunstige Vissers Ussien is eigendom van Roel en Janneke van Slooten. Het project is mede mogelijk gemaakt door:
+          </p>
+        </div>
+        <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+          {subsidies.map((s) => (
+            <div class="reveal flex flex-col items-center rounded-2xl bg-paper p-6 text-center">
+              <Image src={s.logo} alt={`Logo ${s.titel}`} height={64} class="h-16 w-auto object-contain" />
+              <h3 class="mt-4 font-semibold">{s.titel}</h3>
+              <p class="mt-2 text-sm text-ink/70">{s.tekst}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20">
+      <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 md:grid-cols-2">
+        <div class="reveal">
+          <h2 class="font-script text-5xl text-navy">Kom langs</h2>
+          <p class="mt-4 text-ink/75">Heeft u vragen of wilt u meer informatie? Neem vrijblijvend contact met ons op.</p>
+          <ul class="mt-8 space-y-3">
+            <li><a href={contact.maps} target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 rounded-xl bg-white p-4 shadow-sm ring-1 ring-black/5 transition hover:ring-urk-red"><span class="grid size-10 place-items-center rounded-full bg-urk-red/10 text-urk-red"><Icon name="pin" /></span>{contact.adres}</a></li>
+            <li><a href={`mailto:${contact.email}`} class="flex items-center gap-4 rounded-xl bg-white p-4 shadow-sm ring-1 ring-black/5 transition hover:ring-urk-red"><span class="grid size-10 place-items-center rounded-full bg-urk-red/10 text-urk-red"><Icon name="mail" /></span>{contact.email}</a></li>
+            <li><a href={contact.telefoonLink} class="flex items-center gap-4 rounded-xl bg-white p-4 shadow-sm ring-1 ring-black/5 transition hover:ring-urk-red"><span class="grid size-10 place-items-center rounded-full bg-urk-red/10 text-urk-red"><Icon name="phone" /></span>{contact.telefoon}</a></li>
+            <li><a href="https://www.instagram.com/utussien/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 rounded-xl bg-white p-4 shadow-sm ring-1 ring-black/5 transition hover:ring-urk-red"><span class="grid size-10 place-items-center rounded-full bg-urk-red/10 text-urk-red"><Icon name="instagram" /></span>Nieuws en foto's op Instagram</a></li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <Image src={route} alt="Plattegrond met de route naar Ut Ussien op Urk" class="mx-auto max-h-[560px] w-auto rounded-2xl shadow-lg" widths={[400, 733]} sizes="(min-width: 768px) 40vw, 100vw" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Base>
