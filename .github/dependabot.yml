@@ -1,0 +1,11 @@
+# Houdt npm-pakketten en GitHub Actions automatisch up-to-date (veiligheidsupdates)
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: monthly }
+    groups:
+      alles: { patterns: ["*"] }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }

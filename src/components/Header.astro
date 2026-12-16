@@ -1,0 +1,64 @@
+---
+import Icon from './Icon.astro';
+
+interface Props { variant?: 'home' | 'kunst' }
+const { variant = 'home' } = Astro.props;
+
+const links =
+  variant === 'home'
+    ? [
+        { href: '#beleefhuis', label: 'Beleefhuis' },
+        { href: '#workshops', label: 'Workshops' },
+        { href: '/kunst/', label: 'Janneke Kunst in Opdracht' },
+        { href: '#subsidie', label: 'Subsidie' },
+        { href: '#contact', label: 'Contact' },
+      ]
+    : [
+        { href: '/', label: 'Beleefhuis' },
+        { href: '/#workshops', label: 'Workshops' },
+        { href: '/#contact', label: 'Contact' },
+      ];
+const extern = [
+  { href: 'https://www.touristinfourk.nl/', label: 'Touristinfo Urk' },
+  { href: 'https://www.visitflevoland.nl/', label: 'Visit Flevoland' },
+];
+---
+<header class="sticky top-0 z-40 bg-urk-red text-white shadow-md">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3" aria-label="Hoofdmenu">
+    <a href="/" class="font-script text-2xl leading-none whitespace-nowrap">Ut Ussien</a>
+
+    <!-- Desktop menu -->
+    <ul class="hidden items-center gap-1 lg:flex">
+      {links.map((l) => (
+        <li><a href={l.href} class="rounded-full px-3 py-1.5 text-sm font-medium transition hover:bg-white/15">{l.label}</a></li>
+      ))}
+      {extern.map((l) => (
+        <li><a href={l.href} target="_blank" rel="noopener noreferrer" class="rounded-full px-3 py-1.5 text-sm text-white/80 transition hover:bg-white/15 hover:text-white">{l.label} ↗</a></li>
+      ))}
+    </ul>
+
+    <!-- Mobiel menu: native <details>, werkt zonder JavaScript -->
+    <details class="group relative lg:hidden">
+      <summary class="flex cursor-pointer list-none items-center rounded-full p-2 hover:bg-white/15 [&::-webkit-details-marker]:hidden" aria-label="Menu openen">
+        <Icon name="menu" class="size-6" />
+      </summary>
+      <ul class="absolute right-0 mt-2 w-64 overflow-hidden rounded-xl bg-white py-2 text-ink shadow-xl">
+        {links.map((l) => (
+          <li><a href={l.href} class="block px-4 py-2.5 hover:bg-paper">{l.label}</a></li>
+        ))}
+        <li class="my-1 border-t border-black/10"></li>
+        {extern.map((l) => (
+          <li><a href={l.href} target="_blank" rel="noopener noreferrer" class="block px-4 py-2.5 text-ink/70 hover:bg-paper">{l.label} ↗</a></li>
+        ))}
+      </ul>
+    </details>
+  </nav>
+  <div class="urker-stripe"></div>
+</header>
+
+<script>
+  // Sluit het mobiele menu na het klikken op een link
+  document.querySelectorAll('header details a').forEach((a) =>
+    a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')),
+  );
+</script>
