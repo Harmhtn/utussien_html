@@ -21,7 +21,7 @@ export const contact = {
 
 export const socials = [
   { label: 'Instagram Ut Ussien', href: 'https://www.instagram.com/utussien/', icon: 'instagram' },
-  { label: 'Instagram Janneke Kunst in Opdracht', href: 'https://www.instagram.com/jannekekunstinopdracht/', icon: 'instagram' },
+  { label: 'Instagram Janneke Kunst in Opdracht', href: 'https://www.instagram.com/jannekevanslootenkunstopdracht/', icon: 'instagram' },
   { label: 'Facebook Ut Ussien', href: 'https://www.facebook.com/utussien', icon: 'facebook' },
   { label: 'Facebook Janneke Kunst in Opdracht', href: 'https://www.facebook.com/jannekevsl', icon: 'facebook' },
   { label: 'YouTube', href: 'https://www.youtube.com/channel/UCMsQtfJK4JpxDfNvp6TElsA', icon: 'youtube' },
